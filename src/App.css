@@ -1,0 +1,161 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --background: hsl(48, 100%, 96%);
+  --foreground: hsl(213, 31%, 23%);
+
+  --card: hsl(48, 100%, 99%);
+  --card-foreground: hsl(213, 31%, 23%);
+
+  --popover: hsl(48, 100%, 99%);
+  --popover-foreground: hsl(213, 31%, 23%);
+
+  --primary: hsl(43, 96%, 56%);
+  --primary-foreground: hsl(213, 31%, 23%);
+
+  --secondary: hsl(45, 93%, 65%);
+  --secondary-foreground: hsl(213, 31%, 23%);
+
+  --muted: hsl(45, 58%, 91%);
+  --muted-foreground: hsl(213, 19%, 46%);
+
+  --accent: hsl(32, 95%, 44%);
+  --accent-foreground: hsl(48, 100%, 96%);
+
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+
+  --border: hsl(45, 58%, 84%);
+  --input: hsl(45, 58%, 91%);
+  --ring: hsl(43, 96%, 56%);
+
+  --chart-1: hsl(43, 96%, 56%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 79%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+
+  --sidebar: hsl(48, 100%, 99%);
+  --sidebar-foreground: hsl(213, 31%, 23%);
+
+  --sidebar-primary: hsl(43, 96%, 56%);
+  --sidebar-primary-foreground: hsl(213, 31%, 23%);
+
+  --sidebar-accent: hsl(45, 58%, 91%);
+  --sidebar-accent-foreground: hsl(43, 96%, 56%);
+
+  --sidebar-border: hsl(45, 58%, 84%);
+  --sidebar-ring: hsl(43, 96%, 56%);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 8px;
+}
+
+.dark {
+  --background: hsl(213, 31%, 8%);
+  --foreground: hsl(48, 100%, 96%);
+
+  --card: hsl(213, 31%, 12%);
+  --card-foreground: hsl(48, 100%, 96%);
+
+  --popover: hsl(213, 31%, 8%);
+  --popover-foreground: hsl(48, 100%, 96%);
+
+  --primary: hsl(43, 96%, 56%);
+  --primary-foreground: hsl(213, 31%, 8%);
+
+  --secondary: hsl(213, 31%, 16%);
+  --secondary-foreground: hsl(48, 100%, 96%);
+
+  --muted: hsl(213, 31%, 16%);
+  --muted-foreground: hsl(213, 19%, 64%);
+
+  --accent: hsl(32, 95%, 44%);
+  --accent-foreground: hsl(48, 100%, 96%);
+
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+
+  --border: hsl(213, 31%, 16%);
+  --input: hsl(213, 31%, 16%);
+  --ring: hsl(43, 96%, 56%);
+
+  --sidebar: hsl(213, 31%, 12%);
+  --sidebar-foreground: hsl(48, 100%, 96%);
+
+  --sidebar-primary: hsl(43, 96%, 56%);
+  --sidebar-primary-foreground: hsl(213, 31%, 8%);
+
+  --sidebar-accent: hsl(213, 31%, 16%);
+  --sidebar-accent-foreground: hsl(43, 96%, 56%);
+
+  --sidebar-border: hsl(213, 31%, 16%);
+  --sidebar-ring: hsl(43, 96%, 56%);
+}
+
+/* Base Styles */
+* {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+}
+
+/* Components */
+.honeycomb-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(245, 158, 11, 0.1) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(245, 158, 11, 0.1) 2px, transparent 2px);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(45, 93%, 65%) 0%,
+    hsl(43, 96%, 56%) 50%,
+    hsl(32, 95%, 44%) 100%
+  );
+}
+
+.card-hover {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: hsl(43, 96%, 56%);
+  transition: width 0.2s ease-in-out;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
